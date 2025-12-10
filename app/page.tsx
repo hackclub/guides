@@ -33,8 +33,8 @@ export default function Page() {
   };
 
   const filteredGuides = guides.filter((guide) => {
-    const matchesSearch = guide.name.toLowerCase().includes(search.toLowerCase());
-    const matchesType = selectedTypes.length === 0 || guide.type.some((t: string) => selectedTypes.includes(t));
+    const matchesSearch = (guide.name || "").toLowerCase().includes(search.toLowerCase());
+    const matchesType = selectedTypes.length === 0 || (guide.type || []).some((t: string) => selectedTypes.includes(t));
     return matchesSearch && matchesType;
   });
 
