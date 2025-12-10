@@ -4,8 +4,17 @@ import GuideCard from "./components/GuideCard";
 
 import { useState, useEffect } from "react";
 
+type Guide = {
+  id: string;
+  name: string;
+  description: string;
+  image: string | null;
+  type: string[];
+  link: string | null;
+};
+
 export default function Page() {
-  const [guides, setGuides] = useState([]);
+  const [guides, setGuides] = useState<Guide[]>([]);
   const [search, setSearch] = useState("");
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
 
@@ -30,7 +39,7 @@ export default function Page() {
   });
 
   return (
-    <main className="bg-[linear-gradient(90deg,_#25292b_0%,_#474540_50%,_#1a1212_100%)] min-h-screen">
+    <main className="bg-[linear-gradient(90deg,_#ec3750_0%,_#c42a42_50%,_#8a1e2e_100%)] min-h-screen">
       
       <a href="https://hackclub.com">
         <img 
@@ -42,57 +51,53 @@ export default function Page() {
         />
       </a>
 
-      {/* Header */}
       <div className="flex flex-col items-center mt-40 text-center">
         <h1 className="text-8xl font-bold">Hack Club Guides</h1>
-        <p className="text-lg text-zinc-300 font-xl pt-8">
+        <p className="text-lg text-zinc-300 font-xl pt-8 mb-30">
           a centralized archive of all hack club guides to get you learning how to code!
         </p>
       </div>
 
-      <hr className="w-full border-zinc-600 mt-40" />
+      <div className="bg-white text-[#ec3750]">
+        <h1 className="flex pl-12 font-bold text-5xl pt-10">Guides</h1>
 
-      <h1 className="flex pl-12 font-bold text-5xl pt-10">Guides</h1>
-
-      {/* Search */}
-      <div className="px-12 mt-6">
-        <input
-          type="text"
-          placeholder="Search guides..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full p-3 rounded-lg border border-gray-300 shadow-sm focus:ring-2 focus:ring-blue-500"
-        />
-      </div>
-
-      {/* Type Filter */}
-      <div className="px-12 mt-4 flex flex-wrap gap-2">
-        {allTypes.map((type) => (
-          <button
-            key={type}
-            onClick={() => toggleType(type)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition ${
-              selectedTypes.includes(type)
-                ? "bg-red-500 text-white font-bold hover:bg-red-400x"
-                : "bg-zinc-700 text-zinc-200 hover:bg-zinc-600"
-            }`}
-          >
-            {type}
-          </button>
-        ))}
-      </div>
-
-      {/* Guide Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-12 p-8">
-        {filteredGuides.map((guide) => (
-          <GuideCard
-            key={guide.id}
-            name={guide.name}
-            description={guide.description}
-            image={guide.image}
-            link={guide.link}
+        <div className="px-12 mt-6">
+          <input
+            type="text"
+            placeholder="Search guides..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full p-3 rounded-lg border border-gray-300 shadow-sm focus:ring-2 focus:ring-[#ec3750]"
           />
-        ))}
+        </div>
+
+        <div className="px-12 mt-4 flex flex-wrap gap-2">
+          {allTypes.map((type) => (
+            <button
+              key={type}
+              onClick={() => toggleType(type)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+                selectedTypes.includes(type)
+                  ? "bg-[#ec3750] text-white font-bold"
+                  : "bg-gray-200 text-[#ec3750] hover:bg-gray-300"
+              }`}
+            >
+              {type}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-12 p-8 pb-16">
+          {filteredGuides.map((guide) => (
+            <GuideCard
+              key={guide.id}
+              name={guide.name}
+              description={guide.description}
+              image={guide.image}
+              link={guide.link}
+            />
+          ))}
+        </div>
       </div>
     </main>
   );
