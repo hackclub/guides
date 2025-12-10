@@ -1,6 +1,7 @@
 "use client";
 
 import GuideCard from "./components/GuideCard";
+import Footer from "./components/Footer";
 
 import { useState, useEffect } from "react";
 
@@ -99,6 +100,7 @@ export default function Page() {
           ))}
         </div>
       </div>
+      <Footer />
     </main>
   );
 }
