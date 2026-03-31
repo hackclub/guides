@@ -3,6 +3,15 @@ import Airtable from "airtable";
 const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY }).base(
   process.env.AIRTABLE_BASE_ID!);
 
+export type Guide = {
+  id: string;
+  name: string;
+  description: string;
+  image: string | null;
+  type: string[];
+  link: string | null;
+};
+
 export async function getGuides() {
     const records = await base(process.env.AIRTABLE_TABLE_NAME!).select().all();
 
