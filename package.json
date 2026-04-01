@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "airtable": "^0.12.2",
-    "next": "^16.0.10",
+    "next": "^16.1.7",
     "react": "19.2.1",
     "react-dom": "19.2.1"
   },
