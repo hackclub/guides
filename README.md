@@ -1,7 +1,37 @@
-# Hack Club Guides
+<p align="center">
+  <img src="icon-rounded.svg" alt="Hack Club Logo" width="80">
+</p>
 
-The guide directory has moved to [Hack Club Workshops](https://workshops.hackclub.com/).
+<h1 align="center">Hack Club Guides</h1>
+<p align="center">
+The guide directory has moved to <a href="https://workshops.hackclub.com/">Hack Club Workshops</a>.
+</p>
 
-Keep this deployment running for old links. [Next.js](next.config.ts) redirects the directory and individual guide links to Workshops. It no longer needs Airtable credentials.
+## Development environment setup 
+This is a Next.js app with an Airtable Backend.
 
-The old `/api/guides` endpoint redirects to [the Workshops catalog](https://workshops.hackclub.com/api/v1/guides.json). If you use the API, read the `guides` array from the response object and use `url` for each guide’s address.
+To run locally:
+### Clone the repo
+
+```bash
+git clone https://github.com/hackclub/guides.git
+cd guides
+```
+
+### Create an .env file 
+
+```
+AIRTABLE_PAT=your_airtable_personal_access_token
+AIRTABLE_BASE_ID=your_base_id
+AIRTABLE_TABLE_NAME=your_table_name
+```
+
+### Install dependencies and run server 
+
+```
+npm install
+npm run dev
+```
+
+## Contributing
+Form coming soon to add your own or others guides to the site! stay tuned!

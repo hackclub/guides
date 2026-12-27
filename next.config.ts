@@ -9,11 +9,6 @@ const nextConfig: NextConfig = {
       { source: "/", destination: workshops + "/", permanent: true },
       { source: "/guides", destination: workshops + "/", permanent: true },
       {
-        source: "/api/guides",
-        destination: workshops + "/api/v1/guides.json",
-        permanent: true,
-      },
-      {
         source: "/:prefix(guide|guides)?/:slug([a-z0-9-]+)",
         destination: workshops + "/guides/:slug/",
         permanent: true,
