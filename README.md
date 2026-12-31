@@ -7,6 +7,9 @@
 Your one stop shop to Hack Club guides and tutorials! 
 </p>
 
+> [!IMPORTANT]
+> Hey, we moved to Workshops! :D All the guides now live at [workshops.hackclub.com](https://workshops.hackclub.com), and new ones go in [hackclub/workshops](https://github.com/hackclub/workshops). This repo isn't maintained anymore.
+
 ## Development environment setup 
 This is a Next.js app with an Airtable Backend.
 
